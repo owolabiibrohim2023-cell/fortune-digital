@@ -118,41 +118,6 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-/* ------------------------------------------------------------------
-   7. CONTACT FORM — lightweight client-side validation + feedback
-      (Replace this with your own backend / email service later.)
-------------------------------------------------------------------- */
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
 
-  const name    = form.name.value.trim();
-  const email   = form.email.value.trim();
-  const message = form.message.value.trim();
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ 
 
-  // Basic validation with friendly messages
-  if (!name || !email || !message) {
-    showStatus('Please fill in all fields before sending.', false);
-    return;
-  }
-  if (!emailOk) {
-    showStatus('Please enter a valid email address.', false);
-    return;
-  }
-
-  // Simulated success (no backend attached)
-  showStatus(`Thanks, ${name}! Your message has been sent. 🎉`, true);
-  form.reset();
-});
-
-/** Displays the form status message and clears it after a delay. */
-function showStatus(text, success) {
-  formStatus.textContent = text;
-  formStatus.classList.toggle('is-success', success);
-  formStatus.classList.toggle('is-error', !success);
-
-  setTimeout(() => {
-    formStatus.textContent = '';
-    formStatus.classList.remove('is-success', 'is-error');
-  }, 5000);
-}
